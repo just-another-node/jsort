@@ -1,0 +1,11 @@
+[package]
+name = "jsort"
+version = "0.1.0"
+edition = "2024"
+description = "A collection of sorting algorithms."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/just-another-node/jsort"
+readme = "README.md"
+
+[dependencies]
+rand = "0.10.5"
