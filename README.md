@@ -160,33 +160,36 @@ data.jsort().timsort().sort_by(|a, b| a.cmp(b))
 
 ## Benchmarks
 
-These benchmarks are based on algorithms which I haven't gone through and optimised yet. Optimised versions coming soon.
+| Algorithm               | 10     | 100    | 1,000  | 10,000   | 100,000 |
+| ----------------------- | ------ | ------ | ------ | -------- | ------- |
+| Bubble                  | 370ns  | 0.02ms | 1.47ms | 130.14ms | 21.95s  |
+| Bucket                  | 2235ns | 5395ns | 0.02ms | 0.12ms   | 0.84ms  |
+| Counting                | 1668ns | 1124ns | 5741ns | 0.03ms   | 0.27ms  |
+| Cycle                   | 575ns  | 0.01ms | 0.69ms | 66.91ms  | 6.56s   |
+| Heap                    | 514ns  | 6216ns | 0.10ms | 1.23ms   | 18.32ms |
+| Insertion               | 372ns  | 6068ns | 0.41ms | 38.23ms  | 3.90s   |
+| IntroSort               | 922ns  | 7164ns | 0.39ms | 36.48ms  | 6.74s   |
+| Merge                   | 4206ns | 0.02ms | 0.14ms | 1.57ms   | 17.66ms |
+| Merge 3 Way             | 2883ns | 9520ns | 0.10ms | 1.08ms   | 13.80ms |
+| Pigeonhole              | 4608ns | 3804ns | 0.02ms | 0.07ms   | 0.47ms  |
+| Quick (Naive - First)   | 2000ns | 0.02ms | 0.17ms | 1.77ms   | 18.39ms |
+| Quick (Naive - Last     | 1660ns | 0.02ms | 0.17ms | 1.75ms   | 18.47ms |
+| Quick (Naive - Middle)  | 1929ns | 0.02ms | 0.17ms | 1.79ms   | 18.42ms |
+| Quick (Naive - Random   | 2154ns | 0.02ms | 0.18ms | 1.83ms   | 18.71ms |
+| Quick (Lomuto - First)  | 516ns  | 3845ns | 0.06ms | 0.67ms   | 8.69ms  |
+| Quick (Lomuto - Last)   | 341ns  | 3574ns | 0.06ms | 0.65ms   | 8.64ms  |
+| Quick (Lomuto - Middle) | 318ns  | 3700ns | 0.06ms | 0.65ms   | 8.70ms  |
+| Quick (Lomuto - Random) | 616ns  | 4562ns | 0.06ms | 0.73ms   | 9.27ms  |
+| Quick (Hoares - First)  | 874ns  | 7968ns | 0.10ms | 1.06ms   | 12.60ms |
+| Quick (Hoares - Last)   | 726ns  | 8191ns | 0.10ms | 1.05ms   | 12.78ms |
+| Quick (Hoares - Middle) | 772ns  | 8083ns | 0.10ms | 1.04ms   | 12.37ms |
+| Quick (Hoares - Random) | 1329ns | 8666ns | 0.10ms | 1.11ms   | 13.21ms |
+| Radix                   | 2758ns | 2679ns | 0.02ms | 0.13ms   | 1.25ms  |
+| Selection (Stable)      | 781ns  | 0.02ms | 1.04ms | 47.08ms  | 4.08s   |
+| Selection (Unstable)    | 374ns  | 0.02ms | 1.50ms | 40.96ms  | 3.08s   |
+| TimSort                 | 1095ns | 0.02ms | 0.49ms | 38.91ms  | 3.94s   |
 
-The data used for the benchmarks is generated randomly.
-
-| Algorithm            | 10  | 50  | 100 | 500 | 1000 | 5000 | 10,000 | 50,000 | 100,000 | 500,000 | 1,000,000 |
-| -------------------- | --- | --- | --- | --- | ---- | ---- | ------ | ------ | ------- | ------- | --------- |
-| Bubble               | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Bucket               | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Counting             | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Cycle                | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Heap                 | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Insertion            | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| IntroSort            | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Merge                | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| 3-Way Merge          | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Pigeonhole           | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Quick (Naive)        | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Quick (Lomuto)       | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Quick (Hoares)       | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Radix                | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Selection (Stable)   | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| Selection (Unstable) | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-| TimSort              | ?s  | ?s  | ?s  | ?s  | ?s   | ?s   | ?s     | ?s     | ?s      | ?s      | ?s        |
-
-Note: Quick sort times are the average of the times for each pivot type.
-
-You can view the benchmark code here: [https://](???)
+You can learn how the benchmarks are done and view the benchmark code here: [jsort-benchmarks](https://github.com/just-another-node/jsort-benchmarks)
 
 ## License
 
